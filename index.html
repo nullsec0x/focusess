@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Session — Minimal Study & Work Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏱️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Focus Session</h1>
+            <p class="subtitle">A minimal timer for deep work. Start a session, work with intention, log distractions when they arise.</p>
+        </header>
+
+        <main class="main-content">
+            <div class="timer-section">
+                <div class="timer-display">
+                    <span id="minutes">25</span>:<span id="seconds">00</span>
+                </div>
+                
+                <div class="timer-controls">
+                    <button id="start-btn" class="btn btn-primary">Start Session</button>
+                    <button id="stop-btn" class="btn btn-secondary" disabled>Stop</button>
+                    <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                </div>
+
+                <div class="session-status">
+                    <div id="status-indicator" class="status-indicator status-idle"></div>
+                    <span id="status-text">Ready to begin</span>
+                </div>
+            </div>
+
+            <div class="distraction-section">
+                <h2 class="section-title">Distraction Log</h2>
+                <p class="section-description">When something distracts you, note it here and return to work.</p>
+                
+                <div class="input-area">
+                    <textarea 
+                        id="distraction-input" 
+                        placeholder="What pulled your attention away? (e.g., checked phone, thought about email, noise outside)"
+                        rows="3"
+                    ></textarea>
+                    <div class="input-controls">
+                        <button id="log-btn" class="btn btn-secondary">Add to Log</button>
+                        <button id="clear-log-btn" class="btn btn-text">Clear All</button>
+                    </div>
+                </div>
+
+                <div class="log-container">
+                    <h3 class="log-title">Today's Distractions</h3>
+                    <div id="distraction-log" class="log-entries">
+                        <p class="empty-log-message">No distractions logged yet. Start a session to begin tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Focus Session stores your distraction log locally in your browser. Data is never sent to any server.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
